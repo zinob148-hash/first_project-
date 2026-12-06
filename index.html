@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Water for All | Make a Difference</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f8f8f2;color:#153d32;line-height:1.6}
+header{background:white;padding:20px 8%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:23px;font-weight:800;letter-spacing:1px}
+.logo span{color:#239b76}
+.hero{max-width:1100px;margin:45px auto;padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.hero img{width:100%;height:380px;object-fit:cover;border-radius:18px}
+.tag{color:#239b76;font-weight:bold;font-size:13px;letter-spacing:2px}
+h1{font-size:48px;line-height:1.15;margin:15px 0}
+.hero p{color:#61736b;margin-bottom:25px}
+.btn{display:inline-block;background:#239b76;color:white;padding:14px 25px;border-radius:8px;text-decoration:none;font-weight:bold;border:none;cursor:pointer}
+.section{max-width:1000px;margin:40px auto;padding:20px}
+.progress-card,.donation-card{background:white;padding:30px;border-radius:16px;margin-bottom:25px}
+.progress{height:12px;background:#e5eae5;border-radius:20px;margin:15px 0;overflow:hidden}
+.progress div{height:100%;width:73.8%;background:#239b76}
+.stats{display:flex;justify-content:space-between;color:#687a70;font-size:14px}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:15px 0}
+.amount{padding:15px;border:1px solid #dce5dd;background:#f8faf7;border-radius:8px;cursor:pointer;font-size:18px;color:#153d32}
+.amount.active{background:#d9f1e8;border:2px solid #239b76}
+input,select{width:100%;padding:14px;border:1px solid #dce5dd;border-radius:8px;margin:8px 0 15px;font-size:15px}
+label{font-weight:bold;font-size:14px}
+.donation-card .btn{width:100%;font-size:16px}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:25px}
+.impact article{background:white;border-radius:14px;overflow:hidden}
+.impact img{width:100%;height:180px;object-fit:cover}
+.impact article div{padding:18px}
+.impact p{color:#687a70;font-size:14px}
+.banner{background:#153d32;color:white;text-align:center;padding:55px 20px;border-radius:16px;margin:40px 0}
+.banner h2{font-size:30px;margin-bottom:10px}
+footer{text-align:center;padding:30px;color:#687a70;font-size:13px}
+@media(max-width:700px){
+.hero{grid-template-columns:1fr;margin:20px auto;gap:20px}
+h1{font-size:37px}
+.hero img{height:260px}
+.impact{grid-template-columns:1fr}
+.amounts{grid-template-columns:repeat(2,1fr)}
+header{padding:16px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">💧 WATER <span>FOR ALL</span></div>
+  <a href="#donate" class="btn">Donate Now</a>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="tag">EVERY DROP MATTERS</div>
+    <h1>Clean water changes everything.</h1>
+    <p>Help bring safe, clean drinking water to communities that need it most. Your generosity can create healthier lives and brighter futures.</p>
+    <a href="#donate" class="btn">Make a Donation ❤️</a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=900" alt="Clean water">
+</section>
+
+<main class="section">
+  <div class="progress-card">
+    <h2>Our Fundraising Goal</h2>
+    <h1 style="font-size:35px">$18,450 <span style="font-size:17px;color:#687a70">of $25,000</span></h1>
+    <div class="progress"><div></div></div>
+    <div class="stats">
+      <span>73.8% funded</span>
+      <span>Goal: $25,000</span>
+    </div>
+  </div>
+
+  <div class="donation-card" id="donate">
+    <h2>Make a Donation 💚</h2>
+    <p style="color:#687a70;margin:8px 0 20px">Every contribution makes a difference.</p>
+
+    <form id="donationForm">
+      <label>Donation frequency</label>
+      <select id="frequency">
+        <option value="One-time">One-time</option>
+        <option value="Monthly">Monthly</option>
+      </select>
+
+      <label>Select an amount (USD)</label>
+      <div class="amounts">
+        <button type="button" class="amount" data-value="10">$10</button>
+        <button type="button" class="amount active" data-value="25">$25</button>
+        <button type="button" class="amount" data-value="50">$50</button>
+        <button type="button" class="amount" data-value="100">$100</button>
+      </div>
+
+      <label>Custom amount</label>
+      <input type="number" id="customAmount" min="1" placeholder="Enter your amount">
+
+      <label>Full Name</label>
+      <input type="text" id="name" placeholder="Your full name" required>
+
+      <label>Email Address</label>
+      <input type="email" id="email" placeholder="Your email address" required>
+
+      <h3 style="margin:15px 0">Total: $<span id="total">25</span></h3>
+      <button type="submit" class="btn">Donate Now ❤️</button>
+      <p id="message" role="status" style="margin-top:15px;color:#239b76"></p>
+    </form>
+  </div>
+
+  <h2 style="margin-top:45px">Your Donation Makes a Difference</h2>
+  <div class="impact">
+    <article>
+      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=600" alt="Water">
+      <div>
+        <h3>Build Community Wells</h3>
+        <p>Help communities gain access to reliable clean water sources.</p>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.unsplash.com/photo-1504150558243-2b7e8a0b6e8d?w=600" alt="Nature">
+      <div>
+        <h3>Improve Public Health</h3>
+        <p>Support clean water and better hygiene practices.</p>
+      </div>
+    </article>
+    <article>
+      <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=600" alt="Green landscape">
+      <div>
+        <h3>Create Lasting Solutions</h3>
+        <p>Invest in sustainable water infrastructure for future generations.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="banner">
+    <h2>Together, We Can Make Waves.</h2>
+    <p>Every drop counts. Every donation matters.</p>
+    <br>
+    <a href="#donate" class="btn" style="background:white;color:#153d32">Donate Today</a>
+  </div>
+</main>
+
+<footer>
+  <h3>💧 WATER FOR ALL</h3>
+  <p>A better future starts with one drop.</p>
+  <p>© 2026 Water for All. Donation page concept.</p>
+</footer>
+
+<script>
+let selectedAmount = 25;
+const buttons = document.querySelectorAll(".amount");
+const custom = document.getElementById("customAmount");
+const total = document.getElementById("total");
+
+buttons.forEach(button => {
+  button.addEventListener("click", () => {
+    buttons.forEach(b => b.classList.remove("active"));
+    button.classList.add("active");
+    selectedAmount = Number(button.dataset.value);
+    custom.value = "";
+    total.textContent = selectedAmount;
+  });
+});
+
+custom.addEventListener("input", () => {
+  buttons.forEach(b => b.classList.remove("active"));
+  selectedAmount = Number(custom.value) || 0;
+  total.textContent = selectedAmount;
+});
+
+document.getElementById("donationForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const frequency = document.getElementById("frequency").value;
+
+  if (selectedAmount <= 0) {
+    alert("Please enter a valid donation amount.");
+    return;
+  }
+
+  document.getElementById("message").textContent =
+    `Thank you, ${name}! Your $${selectedAmount} ${frequency.toLowerCase()} donation details are ready. Connect a payment provider to complete your donation.`;
+});
+</script>
+
+</body>
+</html>
